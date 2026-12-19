@@ -1,7 +1,9 @@
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export interface AgencySearchItem {
   name: string;
@@ -77,23 +79,25 @@ export default function AgencySearch({
           aria-controls={query ? "agency-search-results" : undefined}
         />
         {value ? (
-          <button
+          <Button
             type="button"
-            className="search-clear"
+            variant="key"
+            size="key"
             onClick={() => onValueChange("")}
             aria-label="Clear search"
           >
             Clear
-          </button>
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
-            className="search-escape"
+            variant="key"
+            size="key"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label="Close search (Esc)"
           >
             Esc
-          </button>
+          </Button>
         )}
       </div>
 
@@ -101,6 +105,7 @@ export default function AgencySearch({
         <div
           className="search-results"
           id="agency-search-results"
+          role="group"
           aria-label="Agency search results"
         >
           {loading ? (
@@ -108,7 +113,10 @@ export default function AgencySearch({
           ) : results.length ? (
             results.map((result, index) => (
               <a
-                className={`search-result${index === activeIndex ? " is-active" : ""}`}
+                className={cn(
+                  "search-result",
+                  index === activeIndex && "is-active",
+                )}
                 href={`/agencies/${result.slug}/`}
                 onMouseEnter={() => setActiveIndex(index)}
                 key={result.slug}

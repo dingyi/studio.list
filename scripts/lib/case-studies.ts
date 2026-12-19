@@ -159,6 +159,7 @@ export function agencyPublicationUrl(
   }
 
   url.hash = "";
+  // oxlint-disable-next-line unicorn/no-useless-spread -- Snapshot the keys because the loop deletes entries.
   for (const key of [...url.searchParams.keys()]) {
     if (trackingParamPattern.test(key)) url.searchParams.delete(key);
   }

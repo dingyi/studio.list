@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import AgencySearch, {
   type AgencySearchItem,
 } from "@/components/AgencySearch";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -120,35 +121,50 @@ export default function PageHeader({
               </a>
             </div>
           </div>
-          <button
-            className="header-search"
+          <Button
+            variant="quiet"
+            size="search"
+            className="w-64"
             type="button"
-            aria-label="Search agencies"
             onClick={openSearch}
           >
-            <Search aria-hidden="true" size={15} strokeWidth={1.8} />
-            <span>Search agencies</span>
-            <kbd aria-hidden="true">
+            <Search
+              aria-hidden="true"
+              className="size-3.75"
+              strokeWidth={1.8}
+            />
+            <span className="truncate max-compact:hidden">Search agencies</span>
+            <kbd
+              className="flex items-center gap-0.5 font-sans text-2xs text-control-faint max-compact:hidden"
+              aria-hidden="true"
+            >
               <span>⌘</span>K
             </kbd>
-          </button>
+          </Button>
           <div className="nav-right">
-            <button
-              className="nav-submit"
+            <Button
+              variant="solid"
+              size="nav"
               type="button"
               onClick={() => setSubmitOpen(true)}
             >
               Submit
-            </button>
-            <button
-              className="mobile-menu-button"
+            </Button>
+            <Button
+              variant="quiet"
+              size="icon-control"
+              className="hidden max-compact:grid max-compact:place-items-center"
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((open) => !open)}
             >
-              {mobileOpen ? <X size={17} /> : <Menu size={17} />}
-            </button>
+              {mobileOpen ? (
+                <X className="size-4.25 text-control-ink" />
+              ) : (
+                <Menu className="size-4.25 text-control-ink" />
+              )}
+            </Button>
           </div>
           {mobileOpen && (
             <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -180,18 +196,25 @@ export default function PageHeader({
               >
                 About
               </a>
-              <button type="button" onClick={() => setSubmitOpen(true)}>
+              <Button
+                variant="menu"
+                size="menu"
+                type="button"
+                onClick={() => setSubmitOpen(true)}
+              >
                 Submit
-              </button>
+              </Button>
             </nav>
           )}
         </nav>
       </header>
       <Dialog open={submitOpen} onOpenChange={setSubmitOpen}>
-        <DialogContent className="notice-dialog">
+        <DialogContent variant="notice">
           <DialogHeader>
-            <DialogTitle>Submissions are opening soon.</DialogTitle>
-            <DialogDescription>
+            <DialogTitle variant="notice">
+              Submissions are opening soon.
+            </DialogTitle>
+            <DialogDescription variant="notice">
               We are preparing a careful review process for independent design
               agencies. Check back soon.
             </DialogDescription>
@@ -200,10 +223,7 @@ export default function PageHeader({
       </Dialog>
       {!homeSearch && (
         <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-          <DialogContent
-            className="search-dialog search-dialog--compact translate-y-0"
-            showCloseButton={false}
-          >
+          <DialogContent variant="search" showCloseButton={false}>
             <DialogTitle className="sr-only">Search agencies</DialogTitle>
             <AgencySearch
               items={searchItems}

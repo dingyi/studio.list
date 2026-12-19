@@ -30,7 +30,7 @@ function decodeHtml(value: string) {
 function previewImages(html: string) {
   const images = new Map<string, string>();
   const pattern =
-    /href="details\/([^\"]+)\.html" title="[^\"]*">\s*<img\s+src="\.\/images\/([^\"]+-poster\.jpg)"/g;
+    /href="details\/([^"]+)\.html" title="[^"]*">\s*<img\s+src="\.\/images\/([^"]+-poster\.jpg)"/g;
 
   for (const match of html.matchAll(pattern)) {
     images.set(decodeHtml(match[1]), decodeHtml(match[2]));

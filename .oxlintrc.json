@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./node_modules/outtrue/configs/strict.json"],
+  "ignorePatterns": ["dist/**", ".astro/**", "node_modules/**", "public/**"],
+  "settings": {
+    "outtrue": {
+      "primitives": "src/components/ui"
+    }
+  }
+}

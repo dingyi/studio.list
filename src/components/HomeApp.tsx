@@ -11,12 +11,14 @@ import AgencySearch, {
   type AgencySearchItem,
 } from "@/components/AgencySearch";
 import PageHeader from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -32,6 +34,7 @@ import {
   PAGE_SIZE,
   pageWindow,
 } from "@/lib/directory";
+import { cn } from "@/lib/utils";
 
 interface Props {
   agencies: Agency[];
@@ -70,7 +73,7 @@ function AgencyLocationList({ agency }: { agency: Agency }) {
 
 function AgencyCard({ agency, view }: { agency: Agency; view: View }) {
   return (
-    <article className={`agency-card agency-card--${view}`}>
+    <article className={cn("agency-card", `agency-card--${view}`)}>
       <a
         className="agency-card__main"
         href={`/agencies/${agency.slug}/`}
@@ -88,7 +91,7 @@ function AgencyCard({ agency, view }: { agency: Agency; view: View }) {
 
           window.history.replaceState(
             {
-              ...(window.history.state ?? {}),
+              ...window.history.state,
               studioListReturn: {
                 slug: agency.slug,
                 scrollY: window.scrollY,
@@ -273,10 +276,10 @@ export default function HomeApp({ agencies }: Props) {
       <main data-directory-ready={ready}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero__inner">
-            <h1 id="hero-title">
+            <h1 id="hero-title" className="text-balance">
               Discover remarkable, independent design agencies
             </h1>
-            <p className="hero__copy">
+            <p className="hero__copy text-pretty">
               Subscribe for a weekly edit of remarkable studios shaping
               brands, products, and culture.
             </p>
@@ -291,7 +294,9 @@ export default function HomeApp({ agencies }: Props) {
               <label className="sr-only" htmlFor="newsletter-email">
                 Newsletter email address
               </label>
-              <input
+              <Input
+                variant="bare"
+                className="flex-1"
                 id="newsletter-email"
                 name="email"
                 type="email"
@@ -300,12 +305,15 @@ export default function HomeApp({ agencies }: Props) {
                 required
                 aria-label="Newsletter email address"
               />
-              <button
+              <Button
+                variant="inline"
+                size="inline"
+                className="h-full"
                 type="submit"
                 aria-label="Subscribe to the studio.list newsletter"
               >
                 Subscribe
-              </button>
+              </Button>
             </form>
           </div>
         </section>
@@ -330,10 +338,7 @@ export default function HomeApp({ agencies }: Props) {
                   setPage(1);
                 }}
               >
-                <SelectTrigger
-                  className="country-select"
-                  aria-label="Filter by country"
-                >
+                <SelectTrigger variant="pill" aria-label="Filter by country">
                   <SelectValue>
                     {country === "all"
                       ? "All countries"
@@ -376,8 +381,9 @@ export default function HomeApp({ agencies }: Props) {
                 role="group"
                 aria-label="Directory layout"
               >
-                <button
-                  className={view === "card" ? "is-active" : ""}
+                <Button
+                  variant="switch"
+                  size="switch"
                   type="button"
                   onClick={() => {
                     setView("card");
@@ -386,10 +392,11 @@ export default function HomeApp({ agencies }: Props) {
                   aria-label="Card view"
                   aria-pressed={view === "card"}
                 >
-                  <Grid2X2 size={16} />
-                </button>
-                <button
-                  className={view === "list" ? "is-active" : ""}
+                  <Grid2X2 />
+                </Button>
+                <Button
+                  variant="switch"
+                  size="switch"
                   type="button"
                   onClick={() => {
                     setView("list");
@@ -398,14 +405,14 @@ export default function HomeApp({ agencies }: Props) {
                   aria-label="List view"
                   aria-pressed={view === "list"}
                 >
-                  <List size={17} />
-                </button>
+                  <List className="size-4.25" />
+                </Button>
               </div>
             </div>
           </div>
 
           {visible.length ? (
-            <div className={`agency-grid agency-grid--${view}`}>
+            <div className={cn("agency-grid", `agency-grid--${view}`)}>
               {visible.map((agency) => (
                 <AgencyCard agency={agency} view={view} key={agency.id} />
               ))}
@@ -413,10 +420,13 @@ export default function HomeApp({ agencies }: Props) {
           ) : (
             <div className="empty-state">
               <h2>No agencies found.</h2>
-              <p>
+              <p className="text-pretty">
                 No results for {emptyContext || "the current filters"}.
               </p>
-              <button
+              <Button
+                variant="solid"
+                size="cta"
+                className="mt-4.5 justify-self-center"
                 type="button"
                 onClick={() => {
                   setQuery("");
@@ -425,52 +435,59 @@ export default function HomeApp({ agencies }: Props) {
                 }}
               >
                 Reset filters
-              </button>
+              </Button>
             </div>
           )}
 
           {totalPages > 1 && (
             <nav className="pagination" aria-label="Directory pages">
-              <button
+              <Button
+                variant="page"
+                size="page"
                 type="button"
                 onClick={() => choosePage(currentPage - 1)}
                 disabled={currentPage === 1}
                 aria-label="Previous page"
               >
-                <ArrowLeft size={16} />
-              </button>
+                <ArrowLeft />
+              </Button>
               {pageWindow(currentPage, totalPages).map(
                 (value, index, values) => (
                   <span key={value} className="pagination__item">
                     {index > 0 && value - values[index - 1] > 1 && (
                       <span className="pagination__ellipsis">…</span>
                     )}
-                    <button
-                      className={currentPage === value ? "is-active" : ""}
+                    <Button
+                      variant="page"
+                      size="page"
                       type="button"
                       onClick={() => choosePage(value)}
-                      aria-current={currentPage === value ? "page" : undefined}
+                      aria-current={
+                        currentPage === value ? "page" : undefined
+                      }
                     >
                       {value}
-                    </button>
+                    </Button>
                   </span>
                 ),
               )}
-              <button
+              <Button
+                variant="page"
+                size="page"
                 type="button"
                 onClick={() => choosePage(currentPage + 1)}
                 disabled={currentPage === totalPages}
                 aria-label="Next page"
               >
-                <ArrowRight size={16} />
-              </button>
+                <ArrowRight />
+              </Button>
             </nav>
           )}
         </section>
       </main>
 
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="search-dialog translate-y-0" showCloseButton={false}>
+        <DialogContent variant="search" showCloseButton={false}>
           <DialogTitle className="sr-only">Search agencies</DialogTitle>
           <AgencySearch
             items={searchItems}
@@ -484,9 +501,11 @@ export default function HomeApp({ agencies }: Props) {
         </DialogContent>
       </Dialog>
       <Dialog open={newsletterOpen} onOpenChange={setNewsletterOpen}>
-        <DialogContent className="notice-dialog">
-          <DialogTitle>Subscriptions are opening soon.</DialogTitle>
-          <DialogDescription>
+        <DialogContent variant="notice">
+          <DialogTitle variant="notice">
+            Subscriptions are opening soon.
+          </DialogTitle>
+          <DialogDescription variant="notice">
             The weekly studio.list edit is still being prepared. Your email
             has not been stored or sent anywhere.
           </DialogDescription>

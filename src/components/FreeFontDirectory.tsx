@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight, ExternalLink, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { clampPage, pageWindow } from "@/lib/directory";
 import {
   filterFreeFonts,
@@ -130,12 +132,14 @@ export default function FreeFontDirectory({ fonts }: Props) {
       <section className="free-font-hero" aria-labelledby="free-font-title">
         <div className="free-font-hero__inner">
           <p className="eyebrow">Type resources</p>
-          <h1 id="free-font-title">Free fonts for thoughtful work</h1>
-          <p>
+          <h1 id="free-font-title" className="text-balance">
+            Free fonts for thoughtful work
+          </h1>
+          <p className="text-pretty">
             Browse commercial-use and open-source Chinese and English fonts,
             indexed from the community-maintained Free Font collection.
           </p>
-          <p className="free-font-hero__note">
+          <p className="free-font-hero__note text-pretty">
             Licenses can change. Review each font&apos;s original terms before
             commercial use.
           </p>
@@ -163,7 +167,8 @@ export default function FreeFontDirectory({ fonts }: Props) {
           <label className="free-font-search">
             <span className="sr-only">Search fonts</span>
             <Search size={15} strokeWidth={1.8} aria-hidden="true" />
-            <input
+            <Input
+              variant="bare"
               type="search"
               value={query}
               onChange={(event) => {
@@ -174,7 +179,9 @@ export default function FreeFontDirectory({ fonts }: Props) {
               aria-label="Search fonts"
             />
             {query && (
-              <button
+              <Button
+                variant="clear"
+                size="clear"
                 type="button"
                 aria-label="Clear font search"
                 onClick={() => {
@@ -182,16 +189,21 @@ export default function FreeFontDirectory({ fonts }: Props) {
                   setPage(1);
                 }}
               >
-                <X size={14} aria-hidden="true" />
-              </button>
+                <X className="size-3.5" aria-hidden="true" />
+              </Button>
             )}
           </label>
         </div>
 
-        <div className="free-font-categories" aria-label="Font categories">
+        <div
+          className="free-font-categories"
+          role="group"
+          aria-label="Font categories"
+        >
           {FREE_FONT_CATEGORIES.map((item) => (
-            <button
-              className={category === item.value ? "is-active" : ""}
+            <Button
+              variant="chip"
+              size="chip"
               key={item.value}
               type="button"
               aria-pressed={category === item.value}
@@ -201,7 +213,7 @@ export default function FreeFontDirectory({ fonts }: Props) {
               }}
             >
               {item.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -214,50 +226,63 @@ export default function FreeFontDirectory({ fonts }: Props) {
         ) : (
           <div className="empty-state free-font-empty">
             <h2>No fonts found.</h2>
-            <p>Try another name or category.</p>
-            <button type="button" onClick={resetFilters}>
+            <p className="text-pretty">Try another name or category.</p>
+            <Button
+              variant="solid"
+              size="cta"
+              className="mt-4.5 justify-self-center"
+              type="button"
+              onClick={resetFilters}
+            >
               Reset filters
-            </button>
+            </Button>
           </div>
         )}
 
         {totalPages > 1 && (
           <nav className="pagination" aria-label="Font pages">
-            <button
+            <Button
+              variant="page"
+              size="page"
               type="button"
               onClick={() => choosePage(currentPage - 1)}
               disabled={currentPage === 1}
               aria-label="Previous font page"
             >
-              <ArrowLeft size={16} aria-hidden="true" />
-            </button>
+              <ArrowLeft aria-hidden="true" />
+            </Button>
             {pageWindow(currentPage, totalPages).map((value, index, values) => (
               <span key={value} className="pagination__item">
                 {index > 0 && value - values[index - 1] > 1 && (
                   <span className="pagination__ellipsis">…</span>
                 )}
-                <button
-                  className={currentPage === value ? "is-active" : ""}
+                <Button
+                  variant="page"
+                  size="page"
                   type="button"
                   onClick={() => choosePage(value)}
-                  aria-current={currentPage === value ? "page" : undefined}
+                  aria-current={
+                    currentPage === value ? "page" : undefined
+                  }
                 >
                   {value}
-                </button>
+                </Button>
               </span>
             ))}
-            <button
+            <Button
+              variant="page"
+              size="page"
               type="button"
               onClick={() => choosePage(currentPage + 1)}
               disabled={currentPage === totalPages}
               aria-label="Next font page"
             >
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
+              <ArrowRight aria-hidden="true" />
+            </Button>
           </nav>
         )}
 
-        <p className="free-font-source">
+        <p className="free-font-source text-pretty">
           Data and previews from{" "}
           <a
             href="https://github.com/jaywcjlove/free-font"
